@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dm8ylgkq6jg07"]
+
+[ext_resource type="Shader" uid="uid://bnxb1cnlkb1uv" path="res://foam.gdshader" id="1_noarx"]
+[ext_resource type="Script" uid="uid://cykvmlkkjeb8f" path="res://node_3d.gd" id="1_r3fl7"]
+[ext_resource type="Shader" uid="uid://ccad7mrn5cayu" path="res://face.gdshader" id="3_a0tk4"]
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+ambient_light_source = 1
+reflected_light_source = 1
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_i5arm"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3fl7"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_noarx")
+shader_parameter/water_color = Color(0.15, 0.85, 1, 1)
+shader_parameter/foam_color = Color(1, 1, 1, 1)
+shader_parameter/foam_distance = 8.0000003325
+shader_parameter/camera_texture = SubResource("ViewportTexture_i5arm")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w6r2s"]
+material = SubResource("ShaderMaterial_r3fl7")
+size = Vector2(100, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0tk4"]
+albedo_color = Color(3.7541986e-06, 0.5621798, 0.11569873, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_w6r2s"]
+material = SubResource("StandardMaterial3D_a0tk4")
+radius = 10.0
+height = 20.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_noarx"]
+render_priority = 0
+shader = ExtResource("3_a0tk4")
+shader_parameter/front_color = Color(1, 1, 1, 1)
+shader_parameter/back_color = Color(0, 0, 0, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1752034155]
+script = ExtResource("1_r3fl7")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1335643965]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1885107682]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+cull_mask = 6
+environment = SubResource("Environment_a0tk4")
+projection = 1
+fov = 37.849285
+size = 100.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1233408026]
+mesh = SubResource("PlaneMesh_w6r2s")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1322392973]
+transform = Transform3D(1, 0, 0, 0, 0.17364822, 0.9848077, 0, -0.9848077, 0.17364822, 0, 75, 20)
+cull_mask = 1
+current = true
+
+[node name="La Ball" type="Node3D" parent="." unique_id=1499780550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.98, -3.44, 0)
+
+[node name="Visual" type="Node3D" parent="La Ball" unique_id=1836907643]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="La Ball/Visual" unique_id=2097813971]
+mesh = SubResource("SphereMesh_w6r2s")
+
+[node name="Identity" type="Node3D" parent="La Ball" unique_id=1168589529]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="La Ball/Identity" unique_id=1829570590]
+layers = 2
+material_override = SubResource("ShaderMaterial_noarx")
+mesh = SubResource("SphereMesh_w6r2s")
